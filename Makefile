@@ -778,7 +778,8 @@ release-nightly:
 	# goreleaser `git describe` target as an annotated one.
 	git tag "$(NIGHTLY_TAG)"
 	git push origin "$(NIGHTLY_TAG)"
-	VERSION=$(patsubst v%,%,$(NIGHTLY_TAG)) COMMIT=$(NIGHTLY_COMMIT) DATE=$(NIGHTLY_DATE) $(GORELEASER) release --clean --skip=homebrew,announce
+	# A higher-versioned release tag can point at the same commit.
+	VERSION=$(patsubst v%,%,$(NIGHTLY_TAG)) COMMIT=$(NIGHTLY_COMMIT) DATE=$(NIGHTLY_DATE) GORELEASER_CURRENT_TAG="$(NIGHTLY_TAG)" $(GORELEASER) release --clean --skip=homebrew,announce
 
 ## run: build (if needed) and run the gitid binary locally.
 ## Depends on build so bin/gitid is always current before launch. Extra args

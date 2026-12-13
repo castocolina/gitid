@@ -1,6 +1,7 @@
 package main
 
 import (
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -141,5 +142,23 @@ func TestMakefileReleaseNightlyTargetNeverPassesProOnlyNightlyFlag(t *testing.T)
 	}
 	if strings.Contains(body, "--nightly") {
 		t.Fatal("Makefile release-nightly target passes a literal --nightly flag — this flag does not exist in the pinned OSS goreleaser binary (Makefile GORELEASER_VERSION; GoReleaser-Pro-only, D-19)")
+	}
+}
+
+func TestMakefileReleaseNightlyPinsGoreleaserToTheNightlyTag(t *testing.T) {
+	if _, err := exec.LookPath("make"); err != nil {
+		t.Skipf("no make binary in PATH: %v", err)
+	}
+	// Inspect the expanded recipe without running the publish commands.
+	const tag = "v0.0.0-nightly.20261213000000.54ff3a2"
+	cmd := exec.Command("make", "-n", "release-nightly", "NIGHTLY_TAG="+tag, "GORELEASER=goreleaser")
+	cmd.Dir = filepath.Join("..", "..")
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("make -n release-nightly: %v\n%s", err, out)
+	}
+	want := "GORELEASER_CURRENT_TAG=" + tag + " goreleaser release --clean"
+	if !strings.Contains(strings.ReplaceAll(string(out), `"`, ""), want) {
+		t.Errorf("release-nightly must pass %s to goreleaser on its release line; want %q in:\n%s", tag, want, out)
 	}
 }
