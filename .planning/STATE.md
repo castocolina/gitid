@@ -6,10 +6,10 @@ current_phase: 10
 current_phase_name: READY TO EXECUTE; urgent TUI-consistency fixes queued as Phase 9.6 and 9.7
 status: executing
 stopped_at: Phase 09.8 context gathered
-last_updated: "2026-09-22T12:31:37.040Z"
-last_activity: 2026-09-22
-last_activity_desc: "Completed quick task 260922-brh — fixed red CI (SSH Include home leak, stale diff3 test, fedora gcc). Previously, quick task 260921-t6g repinned goreleaser to v2.17.0 to fix CI/Nightly (red since 2026-09-05, goreleaser v2.18.0 requires go>=1.27.0 vs Makefile's pinned GOTOOLCHAIN=go1.26.4), added a regression-guard test. NOTE (2026-09-21): this frontmatter and the narrative body below were found stale on session resume — Phase 9.6 and 9.7 are actually Complete (verified via ROADMAP.md + phase artifacts), and Phase 10 is code/test/review-complete but never formally marked complete (blocked only on the human-only Bazzite hardware UAT). A full STATE.md reconciliation pass is still owed."
-state_head: 00cd84decceca3d71a209778d7dc45d16f992c10
+last_updated: "2026-12-13T11:21:40.427Z"
+last_activity: 2026-12-13
+last_activity_desc: "Completed quick task 261213-bdg to pin GoReleaser to the nightly tag. Previous entry follows. Completed quick task 260922-brh — fixed red CI (SSH Include home leak, stale diff3 test, fedora gcc). Previously, quick task 260921-t6g repinned goreleaser to v2.17.0 to fix CI/Nightly (red since 2026-09-05, goreleaser v2.18.0 requires go>=1.27.0 vs Makefile's pinned GOTOOLCHAIN=go1.26.4), added a regression-guard test. NOTE (2026-09-21): this frontmatter and the narrative body below were found stale on session resume — Phase 9.6 and 9.7 are actually Complete (verified via ROADMAP.md + phase artifacts), and Phase 10 is code/test/review-complete but never formally marked complete (blocked only on the human-only Bazzite hardware UAT). A full STATE.md reconciliation pass is still owed."
+state_head: 861fc7b6302e684cac466f1b326e4360d7bd45ba
 progress:
   total_phases: 18
   completed_phases: 16
@@ -31,7 +31,7 @@ See: .planning/PROJECT.md (updated 2026-07-02)
 
 Phase: 10 (linux-validation-release-pipeline) — READY TO EXECUTE; urgent TUI-consistency fixes queued as Phase 9.6 and 9.7
 Status: Ready to execute
-Last activity: 2026-09-07 - Inserted Phase 9.6 (Global Git/SSH Options Consistency Fixes) and Phase 9.7 (New-Identity Wizard Consistency Fixes) after a user UX audit of Options screens and the New-Identity wizard
+Last activity: 2026-12-13 - Completed quick task 261213-bdg to pin GoReleaser to the nightly release tag
 
 ### Phase 8 (COMPLETE) — historical record
 
@@ -276,6 +276,7 @@ None yet.
 | 260921-t6g | Fix broken CI/Nightly: goreleaser v2.18.0 requires go>=1.27.0 but Makefile exports GOTOOLCHAIN:=go1.26.4; repinned to v2.17.0, added a regression-guard test, swept stale version references | 2026-09-21 | e24ee8c | [260921-t6g-fix-broken-ci-nightly-workflows-goreleas](./quick/260921-t6g-fix-broken-ci-nightly-workflows-goreleas/) |
 | 260922-brh | Fix red CI after the goreleaser repin: SSH Include `~` now expands against the backend's managed home, not the process $HOME (production leak behind 6 tests failing on populated homes); stale diff3 source-grep replaced with policy-derived AST checks; fedora CI job installs gcc for -race/cgo | 2026-09-22 | f1d4e99 | [260922-brh-fix-7-red-ci-tests-stale-diff3-source-gr](./quick/260922-brh-fix-7-red-ci-tests-stale-diff3-source-gr/) |
 | 260922-cpl | Fix CI failures masked behind earlier red steps: step-0 Host-block preview clipped at 100x30 since e156586 (3 rows recovered), stale gign-receipt screenshot script, fedora-root chmod-0000 tests (probe-based skip) and gh-on-PATH dependency (LookPath stub); executed via cross-AI opencode | 2026-09-22 | 0cdfd67 | [260922-cpl-fix-masked-ci-failures-screenshot-region](./quick/260922-cpl-fix-masked-ci-failures-screenshot-region/) |
+| 261213-bdg | Pin GoReleaser to the nightly release tag | 2026-12-13 | 861fc7b | [261213-bdg-pin-the-nightly-release-tag-in-gorelease](./quick/261213-bdg-pin-the-nightly-release-tag-in-gorelease/) |
 
 ## Deferred Items
 
